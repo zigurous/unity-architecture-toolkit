@@ -24,7 +24,7 @@ namespace Zigurous.Architecture
         /// Forces the entity to a new state without checking allowed transitions.
         /// </summary>
         /// <param name="state">The state to transition to.</param>
-        public void ForceState(T state)
+        public virtual void ForceState(T state)
         {
             OnExit(_state);
             _state = state;
@@ -36,7 +36,7 @@ namespace Zigurous.Architecture
         /// </summary>
         /// <param name="to">The state to transition to.</param>
         /// <returns>True if the state can be transitioned to, false otherwise.</returns>
-        public bool TransitionState(T to)
+        public virtual bool TransitionState(T to)
         {
             if (CanTransitionState(_state, to))
             {
