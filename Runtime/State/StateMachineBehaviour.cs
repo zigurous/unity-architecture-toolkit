@@ -26,9 +26,9 @@ namespace Zigurous.Architecture
         /// <param name="state">The state to transition to.</param>
         public virtual void ForceState(T state)
         {
-            OnExit(_state);
+            OnExitState(_state);
             _state = state;
-            OnEnter(_state);
+            OnEnterState(_state);
         }
 
         /// <summary>
@@ -38,11 +38,14 @@ namespace Zigurous.Architecture
         /// <returns>True if the state can be transitioned to, false otherwise.</returns>
         public virtual bool TransitionState(T to)
         {
-            if (CanTransitionState(_state, to))
+            T from = _state;
+
+            if (CanTransitionState(from, to))
             {
-                OnExit(_state);
+                OnExitState(from);
                 _state = to;
-                OnEnter(_state);
+                OnTransitionState(from, to);
+                OnEnterState(to);
                 return true;
             }
 
@@ -68,7 +71,7 @@ namespace Zigurous.Architecture
         /// A callback invoked when the entity enters a new state.
         /// </summary>
         /// <param name="state">The new state the entity is entering.</param>
-        protected virtual void OnEnter(T state)
+        protected virtual void OnEnterState(T state)
         {
             if (state != null) {
                 state.OnEnter(this);
@@ -79,12 +82,21 @@ namespace Zigurous.Architecture
         /// A callback invoked when the entity exits a state.
         /// </summary>
         /// <param name="state">The old state the entity is exiting.</param>
-        protected virtual void OnExit(T state)
+        protected virtual void OnExitState(T state)
         {
             if (state != null) {
                 state.OnExit(this);
             }
         }
+
+        /// <summary>
+        /// A callback invoked when the entity transitions to a new state. This
+        /// is called after OnExitState but before OnEnterState. This is not
+        /// called if the state is forced changed.
+        /// </summary>
+        /// <param name="from">The old state the entity is exiting.</param>
+        /// <param name="to">The new state the entity is entering.</param>
+        protected virtual void OnTransitionState(T from, T to) {}
 
     }
 
