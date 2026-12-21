@@ -17,14 +17,22 @@ namespace Zigurous.Architecture
         /// <summary>
         /// A callback invoked when the state is entered on the provided state machine.
         /// </summary>
-        /// <param name="stateMachine">The state machine that the state was changed on.</param>
+        /// <param name="stateMachine">The state machine that invoked the state change.</param>
         public virtual void OnEnter(BaseStateMachineBehaviour stateMachine) {}
 
         /// <summary>
         /// A callback invoked when the state is exited on the provided state machine.
         /// </summary>
-        /// <param name="stateMachine">The state machine that the state was changed on.</param>
+        /// <param name="stateMachine">The state machine that invoked the state change.</param>
         public virtual void OnExit(BaseStateMachineBehaviour stateMachine) {}
+
+        /// <summary>
+        /// A callback invoked every frame while the state is active on the
+        /// provided state machine.
+        /// </summary>
+        /// <param name="stateMachine">The state machine that invoked the update.</param>
+        /// <param name="deltaTime">The amount of time passed since the last frame.</param>
+        public virtual void OnUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime) {}
     }
 
     /// <summary>
@@ -50,17 +58,32 @@ namespace Zigurous.Architecture
             }
         }
 
+        /// <inheritdoc/>
+        public override sealed void OnUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime)
+        {
+            if (stateMachine is T _stateMachine) {
+                OnUpdate(_stateMachine, deltaTime);
+            }
+        }
+
         /// <summary>
         /// A callback invoked when the state is entered on the provided state machine.
         /// </summary>
-        /// <param name="stateMachine">The state machine that the state was changed on.</param>
+        /// <param name="stateMachine">The state machine that invoked the state change.</param>
         public virtual void OnEnter(T stateMachine) {}
 
         /// <summary>
         /// A callback invoked when the state is exited on the provided state machine.
         /// </summary>
-        /// <param name="stateMachine">The state machine that the state was changed on.</param>
+        /// <param name="stateMachine">The state machine that invoked the state change.</param>
         public virtual void OnExit(T stateMachine) {}
+
+        /// <summary>
+        /// A callback invoked when the state is entered on the provided state machine.
+        /// </summary>
+        /// <param name="stateMachine">The state machine that invoked the update.</param>
+        /// <param name="deltaTime">The amount of time passed since the last frame.</param>
+        public virtual void OnUpdate(T stateMachine, float deltaTime) {}
     }
 
 }
