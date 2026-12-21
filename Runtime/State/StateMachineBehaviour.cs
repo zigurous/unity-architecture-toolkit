@@ -21,6 +21,17 @@ namespace Zigurous.Architecture
         }
 
         /// <summary>
+        /// Forces the entity to a new state without checking allowed transitions.
+        /// </summary>
+        /// <param name="state">The state to transition to.</param>
+        public void ForceState(T state)
+        {
+            OnExit(_state);
+            _state = state;
+            OnEnter(_state);
+        }
+
+        /// <summary>
         /// Transitions the entity to a new state.
         /// </summary>
         /// <param name="to">The state to transition to.</param>
