@@ -17,7 +17,7 @@ namespace Zigurous.Architecture
         public T state
         {
             get => _state;
-            set => TransitionState(value);
+            set => SetState(value);
         }
 
         /// <summary>
@@ -26,26 +26,26 @@ namespace Zigurous.Architecture
         /// <param name="state">The state to transition to.</param>
         public virtual void ForceState(T state)
         {
-            OnExitState(_state);
+            OnStateExit(_state);
             _state = state;
-            OnEnterState(_state);
+            OnStateEnter(_state);
         }
 
         /// <summary>
-        /// Transitions the entity to a new state.
+        /// Transitions the entity to a new state if the state change is allowed.
         /// </summary>
         /// <param name="to">The state to transition to.</param>
-        /// <returns>True if the state can be transitioned to, false otherwise.</returns>
-        public virtual bool TransitionState(T to)
+        /// <returns>True if the state change is allowed, false otherwise.</returns>
+        public virtual bool SetState(T to)
         {
             T from = _state;
 
-            if (CanTransitionState(from, to))
+            if (CanTransitionState(to, from))
             {
-                OnExitState(from);
+                OnStateExit(from);
                 _state = to;
-                OnTransitionState(from, to);
-                OnEnterState(to);
+                OnStateTransition(to, from);
+                OnStateEnter(to);
                 return true;
             }
 
@@ -53,12 +53,39 @@ namespace Zigurous.Architecture
         }
 
         /// <summary>
+        /// Animates the entity to a new state if the state change is allowed.
+        /// </summary>
+        /// <param name="to">The state to transition to.</param>
+        /// <returns>The animation coroutine if the state change is allowed, null otherwise.</returns>
+        public virtual Coroutine AnimateState(T to)
+        {
+            T from = _state;
+
+            if (SetState(to)) {
+                return AnimateState(to, from);
+            } else {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Returns the animation coroutine for a change from one state to another.
+        /// </summary>
+        /// <param name="to">The state animating to.</param>
+        /// <param name="from">The state animating from.</param>
+        /// <returns>The animation coroutine of the state change.</returns>
+        protected virtual Coroutine AnimateState(T to, T from)
+        {
+            return null;
+        }
+
+        /// <summary>
         /// Determines if the entity can transition from a specific state to another.
         /// </summary>
-        /// <param name="from">The state transitioning from.</param>
         /// <param name="to">The state transitioning to.</param>
+        /// <param name="from">The state transitioning from.</param>
         /// <returns>True if the entity allows the state transition, false otherwise.</returns>
-        public virtual bool CanTransitionState(T from, T to)
+        public virtual bool CanTransitionState(T to, T from)
         {
             if (to != null && to == from) {
                 return to.CanTransitionToSelf;
@@ -71,10 +98,10 @@ namespace Zigurous.Architecture
         /// A callback invoked when the entity enters a new state.
         /// </summary>
         /// <param name="state">The new state the entity is entering.</param>
-        protected virtual void OnEnterState(T state)
+        protected virtual void OnStateEnter(T state)
         {
             if (state != null) {
-                state.OnEnter(this);
+                state.OnStateEnter(this);
             }
         }
 
@@ -82,10 +109,10 @@ namespace Zigurous.Architecture
         /// A callback invoked when the entity exits a state.
         /// </summary>
         /// <param name="state">The old state the entity is exiting.</param>
-        protected virtual void OnExitState(T state)
+        protected virtual void OnStateExit(T state)
         {
             if (state != null) {
-                state.OnExit(this);
+                state.OnStateExit(this);
             }
         }
 
@@ -94,9 +121,9 @@ namespace Zigurous.Architecture
         /// is called after OnExitState but before OnEnterState. This is not
         /// called if the state is forced changed.
         /// </summary>
-        /// <param name="from">The old state the entity is exiting.</param>
         /// <param name="to">The new state the entity is entering.</param>
-        protected virtual void OnTransitionState(T from, T to) {}
+        /// <param name="from">The old state the entity is exiting.</param>
+        protected virtual void OnStateTransition(T to, T from) {}
 
     }
 

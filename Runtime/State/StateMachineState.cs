@@ -18,13 +18,13 @@ namespace Zigurous.Architecture
         /// A callback invoked when the state is entered on the provided state machine.
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the state change.</param>
-        public virtual void OnEnter(BaseStateMachineBehaviour stateMachine) {}
+        public virtual void OnStateEnter(BaseStateMachineBehaviour stateMachine) {}
 
         /// <summary>
         /// A callback invoked when the state is exited on the provided state machine.
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the state change.</param>
-        public virtual void OnExit(BaseStateMachineBehaviour stateMachine) {}
+        public virtual void OnStateExit(BaseStateMachineBehaviour stateMachine) {}
 
         /// <summary>
         /// A callback invoked every frame while the state is active on the
@@ -32,7 +32,7 @@ namespace Zigurous.Architecture
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the update.</param>
         /// <param name="deltaTime">The amount of time passed since the last frame.</param>
-        public virtual void OnUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime) {}
+        public virtual void OnStateUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime) {}
     }
 
     /// <summary>
@@ -43,26 +43,26 @@ namespace Zigurous.Architecture
         where T : BaseStateMachineBehaviour
     {
         /// <inheritdoc/>
-        public override sealed void OnEnter(BaseStateMachineBehaviour stateMachine)
+        public override sealed void OnStateEnter(BaseStateMachineBehaviour stateMachine)
         {
             if (stateMachine is T _stateMachine) {
-                OnEnter(_stateMachine);
+                OnStateEnter(_stateMachine);
             }
         }
 
         /// <inheritdoc/>
-        public override sealed void OnExit(BaseStateMachineBehaviour stateMachine)
+        public override sealed void OnStateExit(BaseStateMachineBehaviour stateMachine)
         {
             if (stateMachine is T _stateMachine) {
-                OnExit(_stateMachine);
+                OnStateExit(_stateMachine);
             }
         }
 
         /// <inheritdoc/>
-        public override sealed void OnUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime)
+        public override sealed void OnStateUpdate(BaseStateMachineBehaviour stateMachine, float deltaTime)
         {
             if (stateMachine is T _stateMachine) {
-                OnUpdate(_stateMachine, deltaTime);
+                OnStateUpdate(_stateMachine, deltaTime);
             }
         }
 
@@ -70,20 +70,20 @@ namespace Zigurous.Architecture
         /// A callback invoked when the state is entered on the provided state machine.
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the state change.</param>
-        public virtual void OnEnter(T stateMachine) {}
+        public virtual void OnStateEnter(T stateMachine) {}
 
         /// <summary>
         /// A callback invoked when the state is exited on the provided state machine.
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the state change.</param>
-        public virtual void OnExit(T stateMachine) {}
+        public virtual void OnStateExit(T stateMachine) {}
 
         /// <summary>
         /// A callback invoked when the state is entered on the provided state machine.
         /// </summary>
         /// <param name="stateMachine">The state machine that invoked the update.</param>
         /// <param name="deltaTime">The amount of time passed since the last frame.</param>
-        public virtual void OnUpdate(T stateMachine, float deltaTime) {}
+        public virtual void OnStateUpdate(T stateMachine, float deltaTime) {}
     }
 
 }
