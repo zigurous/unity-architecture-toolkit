@@ -24,7 +24,7 @@ namespace Zigurous.Architecture
         /// Forces the entity to a new state without checking allowed transitions.
         /// </summary>
         /// <param name="state">The state to transition to.</param>
-        public virtual void ForceState(T state)
+        public void ForceState(T state)
         {
             OnStateExit(_state);
             _state = state;
@@ -36,7 +36,7 @@ namespace Zigurous.Architecture
         /// </summary>
         /// <param name="to">The state to transition to.</param>
         /// <returns>True if the state change is allowed, false otherwise.</returns>
-        public virtual bool SetState(T to)
+        public bool SetState(T to)
         {
             T from = _state;
 
@@ -57,7 +57,7 @@ namespace Zigurous.Architecture
         /// </summary>
         /// <param name="to">The state to transition to.</param>
         /// <returns>The animation coroutine if the state change is allowed, null otherwise.</returns>
-        public virtual Coroutine AnimateState(T to)
+        public Coroutine AnimateState(T to)
         {
             T from = _state;
 
