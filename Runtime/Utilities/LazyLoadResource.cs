@@ -16,9 +16,9 @@ namespace Zigurous.Architecture
         private T m_Resource;
 
         /// <summary>
-        /// The loaded resource.
+        /// The loaded resource (Read only).
         /// </summary>
-        public T resource
+        public T Resource
         {
             get
             {
@@ -45,7 +45,7 @@ namespace Zigurous.Architecture
         /// </summary>
         /// <param name="property">The property containing the resource.</param>
         /// <returns>The resource as its provided type.</returns>
-        public static implicit operator T(LazyLoadResource<T> property) => property?.resource;
+        public static implicit operator T(LazyLoadResource<T> property) => property?.Resource;
 
     }
 
