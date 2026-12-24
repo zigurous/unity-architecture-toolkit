@@ -29,6 +29,11 @@ namespace Zigurous.Architecture
             }
         }
 
+        /// <summary>
+        /// Whether the resource is currently loaded.
+        /// </summary>
+        public bool IsLoaded => m_Resource != null;
+
         private LazyLoadResource() {}
 
         /// <summary>
@@ -38,6 +43,16 @@ namespace Zigurous.Architecture
         public LazyLoadResource(string resourcePath)
         {
             path = resourcePath;
+        }
+
+        /// <summary>
+        /// Loads the resource immediately, if not already loaded.
+        /// </summary>
+        public void Load()
+        {
+            if (!IsLoaded) {
+                m_Resource = Resources.Load<T>(path);
+            }
         }
 
         /// <summary>
